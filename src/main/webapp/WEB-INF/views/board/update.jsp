@@ -10,7 +10,7 @@
 <link href="/css/common.css" rel="stylesheet" />
 
 <style>
-  table { width:100%;  }
+  table { width:100%; }
   td {
      padding:5px 10px;
      text-align : center;
@@ -20,10 +20,9 @@
 	     border:1px solid white;
 	 } 
   }
-  tr:last-child > td {
-      background: white;
-      border : 1px solid black; 
-  }
+ 
+  
+  /*     ------------------------------ */
     
   input[type="text"], input[type=number], input[type=password]  {
      width : 100%;
@@ -35,12 +34,56 @@
      width : 65%;
   }
   
-  textarea {
-  	width  : 100%;
-  	height : 300px;
+  #table1 {
+     margin-bottom : 150px;
+     td {
+        &:nth-of-type(1) {
+           width : 150px;  
+           background: black;
+	       color : white;         
+        }
+        &:nth-of-type(2) {
+           width : 150px;
+           background: white;
+	       color : black;           
+        }
+        &:nth-of-type(3) {
+           width : 150px;
+           background: black;
+	       color : white; 
+	       border-bottom : 1px solid white;          
+        }
+        &:nth-of-type(4) {
+           width : 150px;
+           background: white;
+	       color : black;                  
+        }
+     }
   }
   
-  #table1 {  margin-bottom : 150px; }
+  #table1  tr:last-of-type > td {
+      background: white;
+      border : 1px solid black; 
+  }  
+  #table1  tr:nth-of-type(3) td:nth-of-type(2) { 
+      text-align: left;
+  }
+  #table1  tr:nth-of-type(4) {
+      height : 400px;
+      td:nth-of-type(2) {
+         text-align:left;
+         vertical-align: baseline;
+      }
+  }
+  
+  textarea {
+	  width : 100%;
+	  height : 400px;
+  }
+  
+  input[name="title"], textarea {
+  padding : 5px;
+  }
   
 </style>
 <body> 
@@ -74,7 +117,7 @@
         <td colspan="3"><textarea name="content">${board.content}</textarea></td>        
       </tr>   
       <tr>
-        <td colspan="2">
+        <td colspan="4">
           <input type="submit"  value="수정" />
           <input type="button"  value="목록" 
             onclick="location.href='/Board/List?menu_id=${menu_id}'"

@@ -152,16 +152,22 @@ public class BoardController {
 		BoardDto board = boardMapper.getBoard(boardDto);
 		
 		// 수정할 정보를 입력받는 페이지로 이동 : update.jsp
+		String menu_id   = boardDto.getMenu_id();
+		String menu_name = menuMapper.getMenuName(menu_id);
+		
 		ModelAndView mv = new ModelAndView();
 		mv.setViewName("board/update");
 		mv.addObject("board", board);
+		mv.addObject("menuList", menuList);
+		mv.addObject("menu_id", menu_id);
+		mv.addObject("menu_name", menu_name);
 		
 		return mv;
 	}
 	
 	// Board 수정
 	// menu_id=MENU01, title="", content=""
-	@RequestMapping
+	@RequestMapping("/Update")
 	public ModelAndView update(BoardDto boardDto) {
 		
 		// 넘어 온 자료로 board 를 수정
@@ -170,7 +176,7 @@ public class BoardController {
 		// 수정 후 목록으로 이동
 		String menu_id = boardDto.getMenu_id();
 		ModelAndView mv = new ModelAndView();
-		mv.setViewName("redirect:/Board/Lost?menu_id=" + menu_id);
+		mv.setViewName("redirect:/Board/List?menu_id=" + menu_id);
 		
 		return mv;
 	}
